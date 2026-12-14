@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N.O.V.A. | Recrutamento</title>
+<meta name="claude:search" content="Dossiê interativo de recrutamento da Liga N.O.V.A., universo de RPG de super-heróis. O visitante se identifica, decifra arquivos, instala o sistema 2.0, atende a uma convocação e recebe o convite para o Volume 2. Visual HUD ciano com grade, efeitos e sons.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050a13;--pn:#0b1726;--ln:#1f3a55;--ac:#22d3ee;--tx:#eaf6ff;--mu:#94abc6;--am:#ffc247;--rd:#ff5d6c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--tx);font:500 18px/1.4 Rajdhani,'Segoe UI',sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#grid{position:fixed;inset:-44px 0 0;z-index:-2;background:linear-gradient(#1f3a5566 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#1f3a5566 1px,transparent 1px) 0 0/44px 44px,radial-gradient(60rem 30rem at 85% 0,#22d3ee2b,transparent),radial-gradient(50rem 30rem at 0 100%,#3b82f626,transparent)}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);box-shadow:inset 0 0 140px #000}
+.led{position:fixed;top:24%;bottom:24%;width:4px;background:var(--ac);box-shadow:0 0 22px 6px #22d3ee66;z-index:6;left:0;animation:pl 3s infinite}.led+.led{left:auto;right:0}
+@keyframes pl{50%{opacity:.35}}
+.cn{position:fixed;width:clamp(50px,11vw,150px);fill:none;stroke:var(--ac);stroke-width:2;opacity:.7;z-index:5;pointer-events:none;left:8px;bottom:8px}
+.cn.r{left:auto;right:8px;transform:scaleX(-1)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:#050a13ee;border-bottom:1px solid var(--ln);font-weight:700;letter-spacing:.1em}
+header>i{position:absolute;left:0;bottom:-2px;height:3px;background:var(--ac);width:0;box-shadow:0 0 12px var(--ac)}
+#who{color:var(--mu);margin-left:auto;font-size:15px}#snd{border:1px solid var(--ac);color:var(--ac);padding:5px 10px;white-space:nowrap}
+nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:8;display:grid;gap:8px}
+nav button{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.08em;font-size:14px;color:var(--mu);text-align:left}
+nav button::before{content:"";width:14px;height:14px;border:2px solid currentColor;transform:rotate(45deg);flex:none}
+nav button:disabled{opacity:.3;cursor:default}nav button.on{color:var(--ac)}nav button.on::before{background:var(--ac);box-shadow:0 0 14px var(--ac)}
+main{max-width:920px;margin:0 auto;padding:0 20px}
+section{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:60px 0;position:relative}
+section+section{border-top:1px dashed var(--ln)}
+section+section::before{content:attr(data-doc);position:absolute;top:10px;left:0;color:var(--mu);font-size:13px;letter-spacing:.14em}
+section>*{opacity:0;transform:translateY(34px);filter:blur(8px);transition:.8s cubic-bezier(.2,.8,.3,1)}
+section.in>*{opacity:1;transform:none;filter:none}section.in>:nth-child(2){transition-delay:.12s}section.in>:nth-child(3){transition-delay:.24s}section.in>:nth-child(n+4){transition-delay:.36s}
+h1,h2,.big{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:.98;letter-spacing:.03em}
+h1{font-size:clamp(50px,10vw,112px);text-shadow:0 0 30px #22d3ee66}h2{font-size:clamp(40px,7vw,76px)}
+.band{display:flex;gap:5px;width:min(100%,540px);height:36px}.band i{width:52px;position:relative;overflow:hidden}
+.band i::before{content:"";position:absolute;top:0;bottom:0;left:-56px;right:-42px;background:repeating-linear-gradient(90deg,#fff 0 7px,transparent 7px 14px);transform:skewX(-35deg);animation:mv .8s linear infinite}
+@keyframes mv{from{transform:skewX(-35deg) translateX(0)}to{transform:skewX(-35deg) translateX(14px)}}
+#gate{position:fixed;inset:0;z-index:7;display:grid;place-content:center;padding:24px;text-align:center;background:#050a1355;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:op .6s ease both;transition:opacity .9s ease}
+@keyframes op{from{opacity:0}}
+#gate.bye{pointer-events:none;animation:gout .9s ease-in-out forwards}
+@keyframes gout{0%,25%{opacity:1}100%{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
+#gate.bye p{animation:gtxt .7s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes gtxt{to{opacity:0;transform:translateY(-70px) scale(1.06);letter-spacing:.14em;filter:blur(10px)}}
+#gate p{font-weight:700;font-size:clamp(22px,3.4vw,32px);text-shadow:0 0 18px var(--ac);max-width:700px;min-height:4em}
+section{overflow:clip}
+.swap{display:grid;width:100%;justify-items:center;align-items:center}.swap>*{grid-area:1/1}
+#ctl{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;transition:opacity .4s}
+button,.btn{scroll-margin:90px}
+#doc{display:grid}#doc article{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:.45s ease}#doc article.on{opacity:1;visibility:visible;transform:none}
+.wave,.rays,.spark,.blast,.dim{position:fixed;z-index:25;pointer-events:none}
+.wave{width:160px;height:160px;margin:-80px;border:8px solid var(--ac);border-radius:50%;box-shadow:0 0 30px var(--ac),inset 0 0 30px var(--ac);animation:wv 1.4s cubic-bezier(.1,.7,.3,1) both}
+@keyframes wv{to{transform:scale(22);opacity:0}}
+.rays{width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#22d3ee66 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(#000,transparent 60%);mask:radial-gradient(#000,transparent 60%)}
+.spark{width:4px;height:26px;margin:-13px -2px;background:#fff;box-shadow:0 0 12px var(--ac)}
+.blast,.dim{inset:0}.blast{background:radial-gradient(circle at var(--x) var(--y),#fff,#22d3ee 25%,transparent 75%)}.dim{background:#000}
+.ver.lit{color:#fff;text-shadow:-8px 0 var(--ac),8px 0 #3b82f6,0 0 70px var(--ac),0 0 140px var(--ac)}
+.logo3{width:clamp(180px,38vmin,300px);overflow:visible;filter:drop-shadow(0 0 8px #fff8);animation:pl3 4s ease-in-out infinite}.logo3.sm{width:130px}
+.logo3 .orb{fill:none;stroke:#fff;stroke-width:.6;stroke-dasharray:18 7;transform-origin:51px 48px;animation:sp 18s linear infinite}
+@keyframes pl3{50%{filter:drop-shadow(0 0 18px #fff)}}
+@keyframes qk{25%{translate:-6px 3px}50%{translate:5px -4px}75%{translate:-3px -3px}}
+main.shake{animation:qk .08s 7}
+.load.on i{width:100%;transition:width 1.7s cubic-bezier(.7,0,1,1)}
+#news:not(.go){visibility:hidden}#news.go .card{animation:hit .6s cubic-bezier(.2,1.4,.4,1) both}#news.go .card:nth-child(2){animation-delay:.15s}#news.go .card:nth-child(3){animation-delay:.3s}
+@keyframes hit{from{opacity:0;transform:scale(1.7);filter:brightness(3)}}
+.band span{flex:1;background:#fff;color:#000;display:grid;place-items:center;font-weight:700;letter-spacing:.14em;font-size:15px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.btn{position:relative;overflow:hidden;display:inline-block;background:var(--ac);color:#04101a;font-weight:700;letter-spacing:.12em;padding:15px 34px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:.2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff9;transform:skewX(-20deg);animation:sh 2.8s infinite}
+@keyframes sh{40%,100%{left:120%}}
+.btn:hover{filter:brightness(1.3);transform:scale(1.04)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn.alt{background:#0e5266;color:#fff}
+.em{width:clamp(130px,26vmin,220px);overflow:visible;fill:none;stroke:var(--ac);stroke-width:2.5;filter:drop-shadow(0 0 10px var(--ac))}
+.em circle{stroke-width:.8;stroke-dasharray:26 8;transform-origin:32px 32px;animation:sp 12s linear infinite}.em circle+circle{stroke:#fff;stroke-dasharray:4 9;animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cards{display:grid;gap:14px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:linear-gradient(160deg,#10283c,var(--pn));border-top:3px solid var(--ln);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));transition:.25s}
+button.card:hover,.card.open{border-color:var(--ac);transform:translateY(-6px);background:linear-gradient(160deg,#12556b,var(--pn))}
+.card svg{width:64px;height:64px;fill:none;stroke:var(--ac);stroke-width:2}.big{font-size:36px}
+.mu{color:var(--mu);letter-spacing:.08em;font-weight:700}
+#msg,#call{min-height:3em;color:var(--ac);font-weight:700;font-size:22px;max-width:640px}
+#doc{width:100%;text-align:left;border:1px solid var(--ac);background:#0b1726ee;padding:20px;box-shadow:0 0 40px #22d3ee22}
+#doc h3{font:400 34px 'Bebas Neue',Impact,sans-serif}#doc p{margin:6px 0 14px}
+#doc dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}#doc dl div{border-left:3px solid var(--ac);padding-left:10px}dt{color:var(--ac);font-weight:700}
+.load{width:min(100%,440px);height:14px;border:1px solid var(--ac);padding:2px}.load i{display:block;height:100%;width:0;background:var(--ac)}
+.ver{font-size:clamp(110px,28vmin,230px);text-shadow:-6px 0 var(--ac),6px 0 #3b82f6}
+.alert{--ac:var(--rd)}.alert .band span{background:var(--rd)}
+.radar{width:min(60vw,210px);aspect-ratio:1;border-radius:50%;border:2px solid var(--rd);background:conic-gradient(#ff5d6c88,transparent 90deg),repeating-radial-gradient(transparent 0 30px,#ff5d6c55 31px 32px);animation:sp 2.6s linear infinite;box-shadow:0 0 40px #ff5d6c55}
+#hold{background:linear-gradient(90deg,#fff var(--p,0%),var(--rd) var(--p,0%));touch-action:none;user-select:none;-webkit-user-select:none}
+.slogan{font:400 clamp(30px,5vw,52px) 'Bebas Neue',Impact,sans-serif;color:#fff;letter-spacing:.14em;border-block:1px solid #fff5;padding:8px 0;cursor:default}
+#again{color:var(--am);border:2px solid var(--am);border-radius:40px;padding:9px 22px;font-weight:700}#again:hover{background:var(--am);color:#000}
+#flash{position:fixed;inset:0;z-index:30;pointer-events:none;background:var(--ac);opacity:0}
+@media(max-width:1180px){nav{left:0;right:0;top:auto;bottom:env(safe-area-inset-bottom,0px);transform:none;display:flex;justify-content:space-around;background:#050a13f5;border-top:1px solid var(--ac);padding:8px 2px}nav button{flex-direction:column;gap:6px;font-size:11px;letter-spacing:0}main{padding-bottom:60px}.cn{display:none}}
+@media(max-width:480px){#who{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="grid"></div><canvas id="fx"></canvas><i class="led"></i><i class="led"></i>
+<svg class="cn" viewBox="0 0 150 150" aria-hidden="true"><path d="M2 0v112l36 36h112M16 40v56l34 34h90"/></svg><svg class="cn r" viewBox="0 0 150 150" aria-hidden="true"><path d="M2 0v112l36 36h112M16 40v56l34 34h90"/></svg>
+<header><span>LIGA N.O.V.A.</span><span id="who">SEM IDENTIFICAÇÃO</span><button id="snd" aria-pressed="true">SOM: LIGADO</button><i id="prog"></i></header>
+<nav aria-label="Seções do dossiê"></nav>
+<main>
+<section data-nav="INÍCIO">
+ <svg class="logo3" viewBox="0 0 102 96" role="img" aria-label="Emblema N.O.V.A."><circle class="orb" cx="51" cy="48" r="45"/><g fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="miter"><path d="M56 11.3A37 37 0 0 1 87.7 43M87.7 53A37 37 0 0 1 56 84.7M46 84.7A37 37 0 0 1 14.3 53M14.3 43A37 37 0 0 1 46 11.3"/><path d="M55.5 16.5A32 32 0 0 1 82.5 43.5M82.5 52.5A32 32 0 0 1 55.5 79.5M46.5 79.5A32 32 0 0 1 19.5 52.5M19.5 43.5A32 32 0 0 1 46.5 16.5"/><path d="M51 9L59 47 45 34Z"/><path d="M44 53L57 67 51 86 43 59Z"/><path d="M9 48L36 43 33 36H43L58 56 62 38 76 28 69 43 93 48 66 53 65 64H56L44 44 39 56 26 70 31 54Z"/></g></svg>
+ <h1 data-t>UMA NOVA ERA COMEÇA AGORA.</h1>
+ <div class="band"><i></i><span>SISTEMA N.O.V.A. ONLINE</span><i></i></div>
+ <button class="btn" data-next="1">INICIAR RECRUTAMENTO</button>
+</section>
+<section data-nav="IDENTIDADE" data-doc="PROTOCOLO 01 // IDENTIFICAÇÃO" hidden>
+ <h2 data-t>QUAL É O SEU STATUS NA OPERAÇÃO?</h2>
+ <div class="cards" id="pick">
+  <button class="card" data-st="VETERANO"><svg viewBox="0 0 48 48"><path d="M24 4l17 7v12c0 11-7 17-17 21C14 40 7 34 7 23V11zM15 22l9 7 9-7M15 15l9 7 9-7"/></svg><span class="big">VETERANO</span><span class="mu">JOGUEI O VOLUME 1</span></button>
+  <button class="card" data-st="RECRUTA"><svg viewBox="0 0 48 48"><path d="M24 4l17 7v12c0 11-7 17-17 21C14 40 7 34 7 23V11zM24 14v18M15 23h18"/></svg><span class="big">RECRUTA</span><span class="mu">NÃO JOGUEI O VOLUME 1</span></button>
+ </div>
+ <button class="btn" data-next="2" id="n1" disabled>AUTORIZAR ACESSO</button>
+</section>
+<section data-nav="ARQUIVOS" data-doc="PROTOCOLO 02 // ARQUIVOS DA LIGA" hidden>
+ <h2 data-t>DECIFRE OS ARQUIVOS</h2>
+ <div class="cards" id="files">
+  <button class="card"><svg viewBox="0 0 48 48"><path d="M14 4c0 14 20 26 20 40M34 4c0 14-20 26-20 40M17 12h14M19 20h10M19 29h10M17 37h14"/></svg><span class="big">ASCENSÕES</span></button>
+  <button class="card"><svg viewBox="0 0 48 48"><path d="M3 14l21 8 21-8-9 15-7-1-5 10-5-10-7 1z"/></svg><span class="big">HERÓIS</span></button>
+  <button class="card"><svg viewBox="0 0 48 48"><path d="M3 43h42M8 43V26h8v17M20 43V8l8 6v29M32 43V20h8v23"/><ellipse cx="24" cy="18" rx="20" ry="6"/></svg><span class="big">NOVA AURORA</span></button>
+ </div>
+ <div id="doc" style="visibility:hidden" aria-live="polite"></div>
+ <button class="btn" data-next="3" id="n2" disabled>ABRA OS 3 ARQUIVOS</button>
+</section>
+<section data-nav="SISTEMA 2.0" data-doc="PROTOCOLO 03 // NOVA GERAÇÃO" hidden>
+ <div class="band"><i></i><span>ATUALIZAÇÃO PRIORITÁRIA</span><i></i></div>
+ <div class="big ver" id="ver">1.0</div>
+ <div class="swap"><div id="ctl"><div class="load" id="load"><i></i></div><button class="btn" id="up">INSTALAR SISTEMA 2.0</button></div>
+ <div class="cards" id="news"><div class="card open"><span class="big">NOVAS MECÂNICAS</span><span class="mu">PULSO D6 E FISSURA</span></div><div class="card open"><span class="big">NOVAS POSSIBILIDADES</span><span class="mu">23 ARQUÉTIPOS, NÍVEIS 1 A 15</span></div><div class="card open"><span class="big">NOVA CAMPANHA</span><span class="mu">VOLUME 2</span></div></div></div>
+ <button class="btn" data-next="4" id="n3" style="visibility:hidden">CONTINUAR</button>
+</section>
+<section class="alert" data-nav="CONVOCAÇÃO" data-doc="ALERTA VERMELHO // NOVA AURORA" hidden>
+ <div class="radar" aria-hidden="true"></div>
+ <h2 data-t>A LIGA N.O.V.A. CONVOCA VOCÊ</h2>
+ <div class="band"><i></i><span>ANOMALIA ASCENSA DETECTADA</span><i></i></div>
+ <p id="call"></p>
+ <button class="btn" id="hold">SEGURE PARA ATENDER</button>
+ <p class="big" id="done" hidden>UMA NOVA HISTÓRIA. UM NOVO COMEÇO.<br><span class="mu">Veteranos e recrutas partem do zero, juntos.</span></p>
+ <button class="btn" data-next="5" id="n4" hidden>ASSUMIR POSTO</button>
+</section>
+<section data-nav="INGRESSO" data-doc="PROTOCOLO FINAL // INGRESSO" hidden>
+ <h1 data-t>SUA HISTÓRIA COMEÇA AQUI.</h1>
+ <div class="band"><i></i><span id="ok">ACESSO LIBERADO</span><i></i></div>
+ <a class="btn" style="font-size:24px" href="https://discord.gg/29gWUXq25N" target="_blank" rel="noopener">INGRESSAR NA COMUNIDADE</a>
+ <a class="btn alt" href="https://nova-t64c.onrender.com/" target="_blank" rel="noopener">ACESSAR A CENTRAL N.O.V.A.</a>
+ <p class="slogan">POR UM FUTURO MAIS PROMISSOR.</p>
+ <button id="again">↻ REINICIAR PROTOCOLO</button>
+</section>
+</main>
+<div id="flash"></div>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],S=$$('section'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sound=true,ac,out,status='',max=0;
+function audio(){
+ if(!sound)return null;
+ try{
+  if(!ac){
+   ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);
+   const rv=ac.createConvolver(),b=ac.createBuffer(2,ac.sampleRate*2,ac.sampleRate),wet=ac.createGain();
+   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}
+   rv.buffer=b;wet.gain.value=.35;out.connect(rv).connect(wet).connect(ac.destination);
+   [55,82.5,110.4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.02;o.connect(g).connect(out);o.start()});
+  }
+  ac.resume();return ac;
+ }catch(e){return null}
+}
+function tone(f,end=f,d=.1,v=.05,type='square',at=0){
+ const c=audio();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d);
+}
+function whoosh(){
+ const c=audio();if(!c)return;
+ const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;s.buffer=b;f.type='bandpass';
+ f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(3500,t+.7);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.4);g.gain.exponentialRampToValueAtTime(.001,t+.9);
+ s.connect(f).connect(g).connect(out);s.start();
+}
+const chord=()=>[392,523,784].forEach((f,i)=>tone(f,f,.5,.07,'triangle',i*.09));
+function flash(){if(!calm)$('#flash').animate([{opacity:.3},{opacity:0}],450)}
+function scramble(el){
+ const t=el.dataset.t||(el.dataset.t=el.textContent);if(calm)return;let n=0;
+ clearInterval(el.i);el.i=setInterval(()=>{n+=2;el.textContent=[...t].map((c,i)=>c===' '||i<n?c:'▮/<01X#'[Math.random()*8|0]).join('');if(n>=t.length)clearInterval(el.i)},35);
+}
+const nav=$('nav');
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent='???';b.disabled=i>0;b.onclick=()=>{whoosh();s.scrollIntoView()};nav.append(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;const s=e.target;
+ if(!s.classList.contains('in')){s.classList.add('in');s.querySelectorAll('[data-t]').forEach(scramble);const b=nav.children[S.indexOf(s)];b.textContent=s.dataset.nav;scramble(b)}
+}),{threshold:.15});
+S.forEach(s=>io.observe(s));
+function onScroll(){
+ let cur=0;S.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<innerHeight/2)cur=i});
+ [...nav.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+ $('#prog').style.width=100*scrollY/Math.max(1,document.body.scrollHeight-innerHeight)+'%';
+ if(!calm)$('#grid').style.transform=`translateY(${(scrollY*.3)%44}px)`;
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const show=el=>setTimeout(()=>el.scrollIntoView({block:'nearest'}),200);
+function unlock(i){S[i].hidden=false;nav.children[i].disabled=false}
+function gate(html){const g=document.createElement('div');g.id='gate';g.innerHTML=html;document.body.append(g);return g}
+function close(g){g.classList.add('bye');setTimeout(()=>g.remove(),950)}
+$$('[data-next]').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.next;
+ const go=()=>{unlock(i);whoosh();flash();setTimeout(()=>S[i].scrollIntoView(),60)};
+ if(b.id!=='n1')return go();
+ b.disabled=true;whoosh();chord();
+ const g=gate('<p role="status"></p>');
+ const text=status==='VETERANO'?'AGENTE RECONHECIDO. BEM-VINDO DE VOLTA À OPERAÇÃO. HÁ UMA NOVA HISTÓRIA PARA VOCÊ ESCREVER.':'NOVO AGENTE IDENTIFICADO. SUA JORNADA COMEÇA AGORA.';
+ setTimeout(()=>type(g.querySelector('p'),text),400);
+ setTimeout(()=>{unlock(i);S[i].scrollIntoView()},700);
+ setTimeout(()=>{whoosh();close(g);b.disabled=false},text.length*22+2000);
+});
+document.addEventListener('pointerover',e=>{const b=e.target.closest('button,a');if(b&&!b.contains(e.relatedTarget)&&ac)tone(1800,2200,.03,.02,'sine')});
+document.addEventListener('click',e=>{if(e.target.closest('button,a'))tone(700,1100,.07)});
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent='SOM: '+(sound?'LIGADO':'DESLIGADO');e.target.setAttribute('aria-pressed',sound);if(ac)sound?ac.resume():ac.suspend()};
+function type(el,text){clearInterval(el.i);let k=0;el.i=setInterval(()=>{el.textContent=text.slice(0,++k);if(k%4===0)tone(1400,1400,.02,.02);if(k>=text.length)clearInterval(el.i)},22)}
+$$('#pick .card').forEach(c=>c.onclick=()=>{
+ status=c.dataset.st;const v=status==='VETERANO';
+ $$('#pick .card').forEach(x=>{x.classList.toggle('open',x===c);x.setAttribute('aria-pressed',x===c)});
+ $('#call').textContent=v?'Agente veterano, a Liga se lembra de quem atendeu ao primeiro chamado. Nova Aurora precisa de você outra vez, e o próximo capítulo está em branco.':'Recruta, seu sinal acaba de entrar no radar da Liga. Nova Aurora ainda não conhece o seu nome. Este é o seu primeiro chamado.';
+ $('#who').textContent=status;$('#ok').textContent=status+' AUTORIZADO';$('#n1').disabled=false;chord();show($('#n1'));
+});
+const F=[
+ ['ASCENSÕES','Mudanças no DNA humano. O corpo não controla o poder, apenas o contém.',[['ORIGEM','Acidente, laboratório ou nascimento'],['EXEMPLOS','Gravidade, tecnopatia, supervelocidade'],['RISCO','Forçar o poder abre a Fissura']]],
+ ['HERÓIS','Poder com contrato, licença e imagem pública. Nem todos seguem as regras.',[['LIGA N.O.V.A.','Resposta rápida a ameaças de grande escala'],['NATIVOS','Nascidos em Nova Aurora, com licença própria'],['VIGILANTES E VILÕES','Fora da lei, cada um por seu motivo'],['EMPRESAS','RioTech, Shirokami, Volkov, Karnak e outras']]],
+ ['NOVA AURORA','A única Cidade-Estado Continental, sonhada pelo ex-herói Viktor Axion.',[['CAPITAL','A antiga Nova York'],['VIGILÂNCIA','Sistema N.O.V.A., IA quântica com satélites e drones'],['TECNOLOGIA','Gravitacional, com transporte aéreo avançado'],['DESTINO DOS CAÍDOS',"Devil's Rock"]]]
+];
+$('#doc').innerHTML=F.map(([h,p,l])=>`<article><h3>${h}</h3><p>${p}</p><dl>${l.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></article>`).join('');
+$$('#files .card').forEach((c,i)=>c.onclick=()=>{
+ c.classList.add('open');const d=$('#doc'),first=d.style.visibility==='hidden';d.style.visibility='visible';
+ [...d.children].forEach((a,n)=>a.classList.toggle('on',n===i));
+ tone(300,700,.25,.04,'triangle');
+ if($$('#files .open').length===3){$('#n2').disabled=false;$('#n2').textContent='RECEBER ATUALIZAÇÃO';}if(first)show($('#n2'))
+});
+function boom(v){
+ const r=v.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;v.classList.add('lit');
+ tone(190,24,2,.5,'sine');tone(95,30,1.4,.25,'sawtooth');tone(1600,80,.7,.12,'square');whoosh();
+ if(calm)return;
+ const add=(c,css,frames,ms,delay=0)=>{const e=document.createElement('i');e.className=c;e.style.cssText=css;document.body.append(e);if(frames)e.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'});setTimeout(()=>e.remove(),ms+delay+100)};
+ const at=`left:${cx}px;top:${cy}px;`;
+ add('blast',`--x:${cx}px;--y:${cy}px`,[{opacity:1},{opacity:.9,offset:.15},{opacity:0}],900);
+ add('rays',at,[{opacity:1,transform:'scale(.2) rotate(0deg)'},{opacity:0,transform:'scale(1) rotate(35deg)'}],1800);
+ [0,140,320].forEach(d=>add('wave',at+`animation-delay:${d}ms`,null,1500,d));
+ for(let n=0;n<44;n++){const a=Math.random()*6.283,d=200+Math.random()*Math.max(innerWidth,innerHeight)*.7;
+  add('spark',at,[{transform:`rotate(${a+1.571}rad) translateY(0)`,opacity:1},{transform:`rotate(${a+1.571}rad) translateY(${-d}px) scaleY(.2)`,opacity:0}],700+Math.random()*700)}
+ $('main').animate(Array.from({length:18},(_,n)=>({transform:n<17?`translate(${(n%2?1:-1)*(24-n*1.3)}px,${(n%3-1)*(18-n)}px) scale(${1+(17-n)*.003})`:'none'})),800);
+}
+$('.slogan').before(Object.assign($('.logo3').cloneNode(true),{ariaHidden:'true'}));$('.slogan').previousSibling.classList.add('sm');
+let held,p=0;
+$('#up').onclick=()=>{
+ $('#up').disabled=true;const v=$('#ver'),T=2600,hit=1800;
+ $('#load').classList.add('on');
+ tone(60,900,1.75,.12,'sawtooth');tone(90,1800,1.75,.05);
+ if(!calm){
+  const k=[];for(let n=0;n<=30;n++){const q=n/30;k.push({offset:q*.66,opacity:1,transform:`translate(${(n%2?1:-1)*q*9}px,${(n%3-1)*q*5}px) scale(${1+q*q*.3})`})}
+  k.push({offset:hit/T,opacity:0,transform:'scale(2.3)'},{offset:.73,opacity:1,transform:'scale(1.6)'},{offset:.84,transform:'scale(.92)'},{offset:1,opacity:1,transform:'scale(1)'});
+  v.animate(k,{duration:T,easing:'linear'});
+ }
+ setTimeout(()=>{const e=document.createElement('i');e.className='dim';document.body.append(e);e.animate([{opacity:0},{opacity:.75}],{duration:450,fill:'forwards'});setTimeout(()=>e.remove(),450)},hit-450);
+ setTimeout(()=>{
+  v.textContent='2.0';$('#ctl').style.cssText='opacity:0;pointer-events:none';
+  boom(v);
+ },hit);
+ setTimeout(()=>{$('main').classList.remove('shake');$('#ctl').style.visibility='hidden';$('#news').classList.add('go');$('#n3').style.visibility='visible';chord();show($('#n3'))},T);
+};
+const h=$('#hold');
+function press(){if(held||h.disabled)return;held=setInterval(()=>{p+=4;h.style.setProperty('--p',p+'%');tone(150+p*6,150+p*6,.07,.05,'sawtooth');
+ if(p>=100){release();h.disabled=true;h.textContent='CHAMADO ACEITO';$('#done').hidden=$('#n4').hidden=false;flash();chord();show($('#n4'))}},55)}
+function release(){clearInterval(held);held=0;if(p<100){p=0;h.style.setProperty('--p','0%')}}
+h.onpointerdown=press;['pointerup','pointerleave','pointercancel'].forEach(e=>h.addEventListener(e,release));
+h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press()}};h.onkeyup=release;h.onblur=release;
+$('#again').onclick=()=>{sound&&whoosh();scrollTo(0,0);setTimeout(()=>location.reload(),700)};
+const cv=$('#fx'),x=cv.getContext('2d'),P=Array.from({length:45},()=>[Math.random(),Math.random(),Math.random()+.3]);
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+(function draw(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#22d3ee';P.forEach(q=>{q[1]=(q[1]-q[2]*.0007+1)%1;x.globalAlpha=q[2]/2;x.fillRect(q[0]*cv.width,q[1]*cv.height,2,q[2]*7)});if(!calm)requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
